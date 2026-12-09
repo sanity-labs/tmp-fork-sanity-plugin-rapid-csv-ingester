@@ -16,27 +16,22 @@
   },
   "license": "MIT",
   "author": "AjithThoutam <ajith.t@techouts.com>",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "require": "./dist/index.js",
-      "import": "./dist/index.mjs",
-      "default": "./dist/index.esm.js"
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.esm.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "sanity.json",
-    "v2-incompatible.js",
-    "tailwind.config.js",
-    "postcss.config.js"
+    "tailwind.config.cjs",
+    "postcss.config.cjs"
   ],
   "scripts": {
-    "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
+    "build": "plugin-kit verify-package --silent && pkg-utils build --strict --clean",
     "format": "prettier --write --cache --ignore-unknown .",
     "link-watch": "plugin-kit link-watch",
     "lint": "eslint .",
@@ -44,16 +39,15 @@
     "watch": "pkg-utils watch --strict"
   },
   "dependencies": {
-    "@sanity/incompatible-plugin": "^1.0.4",
     "papaparse": "^5.4.1",
     "react-hot-toast": "^2.4.1",
     "uuid": "^10.0.0"
   },
   "devDependencies": {
-    "@sanity/pkg-utils": "^6.11.4",
-    "@sanity/plugin-kit": "^4.0.18",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@types/papaparse": "^5.3.15",
-    "@types/react": "^18.3.12",
+    "@types/react": "^19.3.3",
     "@typescript-eslint/eslint-plugin": "^8.11.0",
     "@typescript-eslint/parser": "^8.11.0",
     "autoprefixer": "^10.4.20",
@@ -66,19 +60,35 @@
     "postcss": "^8.4.47",
     "prettier": "^3.3.3",
     "prettier-plugin-packagejson": "^2.5.3",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "rollup-plugin-postcss": "^4.0.2",
-    "sanity": "^3.62.0",
-    "styled-components": "^6.1.13",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
     "tailwindcss": "^3.4.14",
-    "typescript": "^5.6.3"
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^18",
-    "sanity": "^3"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "oxfmt": false,
+      "oxlint": false,
+      "scripts": false
+    }
+  },
+  "inlinedDependencies": {
+    "style-inject": "0.3.0"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
   }
 }

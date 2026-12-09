@@ -1,4 +1,4 @@
-import "./styles/tailwind.css";
+import "./styles/tailwind.pcss";
 
 import { definePlugin } from "sanity";
 
